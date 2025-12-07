@@ -126,7 +126,7 @@ class CryptoState extends ChangeNotifier {
   double? get ganhoSimulado => _ganhoSimulado;
 
   // --- Construtor e Inicialização ---
-  CryptoState() {
+  CryptoState({bool iniciarTimer = true}) {
     _dataFinalSimulacao = DateTime.now();
     _dataInicialSimulacao =
         _dataFinalSimulacao.subtract(const Duration(days: 30));
@@ -134,10 +134,12 @@ class CryptoState extends ChangeNotifier {
     buscarPreco();
     buscarHistoricoDePrecos();
     // Inicia o timer para atualização periódica (ajustado para 500 segundos, como no original)
-    _timer = Timer.periodic(const Duration(seconds: 500), (timer) {
-      buscarPreco();
-      buscarHistoricoDePrecos();
-    });
+    if (iniciarTimer) {
+      _timer = Timer.periodic(const Duration(seconds: 500), (_) {
+        buscarPreco();
+        buscarHistoricoDePrecos();
+      });
+    }
   }
 
   // --- Dispose para limpar recursos ---
